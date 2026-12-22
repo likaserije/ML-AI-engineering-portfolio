@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pkl
+*.parquet
+*.csv
+data/
+models/
+mlruns/
+.env
