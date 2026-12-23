@@ -1,0 +1,10 @@
+# Only what the API needs at runtime (smaller, safer Docker image).
+# IMPORTANT: pin these to the exact versions in YOUR training environment
+# (see the workbook, Day 6), e.g.  scikit-learn==1.x.x
+pandas
+numpy
+scikit-learn
+joblib
+fastapi
+uvicorn
+pydantic
