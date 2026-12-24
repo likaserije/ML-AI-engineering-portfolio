@@ -1,7 +1,6 @@
 # Design decisions
 
-Short notes on *why* the project is built this way. **Rewrite each one in your own
-words after you understand it.** Being able to explain these is the point.
+Short notes on *why* the project is built this way. 
 
 ## 1. Preprocessing lives inside the model (scikit-learn Pipeline)
 **Context:** In the first version of this model, the API rebuilt the one-hot columns by
