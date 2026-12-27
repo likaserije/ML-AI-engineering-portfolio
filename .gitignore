@@ -7,4 +7,7 @@ __pycache__/
 data/
 models/
 mlruns/
-.env
+.envartifacts/
+mlflow.db
+mlartifacts/
+.pytest_cache/

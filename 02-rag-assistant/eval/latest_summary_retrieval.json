@@ -1,0 +1,25 @@
+{
+  "timestamp": "20261227_025323",
+  "params": {
+    "mode": "retrieval",
+    "chat_model": "llama3.2:3b",
+    "embed_model": "nomic-embed-text",
+    "chunk_size": 900,
+    "overlap": 150,
+    "top_k": 6,
+    "min_similarity": 0.0,
+    "page_tolerance": 1,
+    "doc_prefix_used": false
+  },
+  "summary": {
+    "n_questions": 20,
+    "n_answerable": 15,
+    "n_unanswerable": 5,
+    "retrieval_hit_rate": 0.867,
+    "refusal_accuracy_on_unanswerable": 0.0,
+    "false_refusal_rate_on_answerable": 0.0,
+    "avg_top_score_answerable": 0.759,
+    "avg_top_score_unanswerable": 0.692,
+    "avg_seconds_per_question": 0.105
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Q&amp;A Assistant</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1f2933; }
+  h1 { font-size: 1.4rem; }
+  p.hint { color: #6b7280; font-size: .9rem; }
+  textarea { width: 100%; box-sizing: border-box; padding: .6rem; font-size: 1rem; }
+  button { margin-top: .5rem; padding: .5rem 1.2rem; font-size: 1rem; cursor: pointer; }
+  #answer { margin-top: 1.2rem; padding: 1rem; background: #f3f4f6; border-radius: 8px; white-space: pre-wrap; display: none; }
+  #sources { margin-top: 1rem; font-size: .9rem; }
+  .src { border-left: 3px solid #cbd5e1; padding-left: .7rem; margin: .6rem 0; color: #4b5563; }
+  .meta { color: #6b7280; font-size: .8rem; margin-top: .5rem; }
+</style>
+</head>
+<body>
+<h1>Document Q&amp;A Assistant</h1>
+<p class="hint">Answers come only from the indexed documents, with citations. A local model on a CPU can take up to a minute.</p>
+<textarea id="q" rows="3" placeholder="Ask a question about the documents..."></textarea>
+<button id="go">Ask</button>
+<div id="answer"></div>
+<div id="sources"></div>
+<script>
+const box = document.getElementById("answer"), srcs = document.getElementById("sources");
+document.getElementById("go").onclick = async () => {
+  const question = document.getElementById("q").value.trim();
+  if (question.length < 3) return;
+  box.style.display = "block"; box.textContent = "Thinking..."; srcs.textContent = "";
+  try {
+    const r = await fetch("/ask", {method: "POST", headers: {"Content-Type": "application/json"},
+                                   body: JSON.stringify({question})});
+    const data = await r.json();
+    if (!r.ok) { box.textContent = "Error: " + (data.detail || r.status); return; }
+    box.textContent = data.answer;
+    const meta = document.createElement("div"); meta.className = "meta";
+    meta.textContent = `Refused: ${data.refused} | citations valid: ${data.citations_valid} | ${data.latency_s}s`;
+    box.appendChild(meta);
+    const title = document.createElement("strong"); title.textContent = "Sources retrieved"; srcs.appendChild(title);
+    data.sources.forEach(s => {
+      const d = document.createElement("div"); d.className = "src";
+      d.textContent = `${s.doc}, p.${s.page} (similarity ${s.score}): ${s.snippet}...`;
+      srcs.appendChild(d);
+    });
+  } catch (e) { box.textContent = "Could not reach the server."; }
+};
+</script>
+</body>
+</html>

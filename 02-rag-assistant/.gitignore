@@ -1,0 +1,3 @@
+!02-rag-assistant/eval/eval_questions*.csv
+02-rag-assistant/eval/results/
+02-rag-assistant/data/
